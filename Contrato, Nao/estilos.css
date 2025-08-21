@@ -1,0 +1,326 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Montserrat:wght@300;400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Montserrat:wght@300;400;600&family=Dancing+Script:wght@400;700&display=swap'); /* Agrega Dancing Script u otra fuente manuscrita */
+
+/* Add this to estilos.css */
+    #album, #contract {
+        display: none; /* Hidden by default */
+    }
+ 
+.portada {
+    background: url('imagenes/Fondo_imagen_estrellas.jpg') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.portada h1 {
+    font-family: 'Dancing Script', cursive; /* O la fuente manuscrita que prefieras */
+    font-size: 8rem; /* Hazlo más grande, ajusta según tu preferencia */
+    color: var(--gold); /* Mantén el color dorado o elige otro */
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.5); /* Opcional: un poco de sombra para resaltar */
+    animation: fadeInScale 5s ease-out forwards; /* Animación de entrada */
+}
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Efectos de zoom en el collage */
+.galeria img:hover,
+.galeria img:focus, /* Para accesibilidad y posible interacción táctil */
+.galeria img:active { /* Para interacción táctil en algunos navegadores */
+    transform: scale(1.1);
+    /* filter: blur(1px); */ /* Si no quieres el efecto de desenfoque, comenta o elimina esta línea */
+}
+/* Asegúrate de que esta regla también se aplique a las imágenes del álbum de fotos */
+.photo-album img:hover,
+.photo-album img:focus,
+.photo-album img:active {
+    transform: scale(1.1);
+    /* filter: blur(1px); */ /* Si no quieres el efecto de desenfoque, comenta o elimina esta línea */
+}
+
+:root {
+    --dark-blue: #0b0c1a;
+    --soft-purple: #a78bfa;
+    --gold: #fbbf24;
+    --rose: #f43f5e;
+    --vanilla: #f3f4f6;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--dark-blue);
+    color: var(--vanilla);
+    overflow-x: hidden;
+    position: relative;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Starry night animation */
+#stars-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+/* Add this to your estilos.css */
+ @keyframes star-twinkle {
+    0%, 100% { opacity: 0.7; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+    }
+
+.star {
+    position: absolute;
+    background-color: var(--vanilla);
+    border-radius: 50%;
+    animation: star-twinkle var(--duration) infinite alternate ease-in-out;
+    box-shadow: 0 0 5px var(--vanilla);
+    }
+    
+
+/* Sections styling */
+section {
+    padding: 80px 0;
+    position: relative;
+    background-color: rgba(11, 12, 26, 0.7);
+    backdrop-filter: blur(5px);
+    margin: 40px 0;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+h1, h2 {
+    font-family: 'Dancing Script', cursive;
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--gold);
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.5); /* Opcional: un poco de sombra para resaltar */
+}
+
+h1 {
+    font-size: 3rem;
+    margin-bottom: 60px;
+}
+
+h2 {
+    font-size: 3rem;
+    position: relative;
+    padding-bottom: 20px;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--rose), transparent);
+}
+
+/* Survey section */
+.survey-form {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: rgba(31, 41, 55, 0.5);
+    border-radius: 10px;
+}
+
+.question {
+    margin-bottom: 30px;
+}
+
+.question h3 {
+    color: var(--soft-purple);
+    margin-bottom: 15px;
+}
+
+.options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+@media (max-width: 600px) {
+    .options {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .signature-section {
+        flex-direction: column;
+        align-items: center;
+    }
+    .signature-box {
+        width: 90%; /* Ocupa más ancho en pantallas pequeñas */
+        margin-bottom: 30px;
+    }
+    .photo-album {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); /* Fotos más pequeñas en móviles */
+        }
+    }
+
+.option {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.option:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.option input {
+    margin-right: 10px;
+}
+
+/* Photo album */
+.photo-album {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.collage {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* Love contract */
+.love-declaration {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 50px;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    opacity: 100;
+    transition: opacity 0.5s ease;
+}
+
+.contract-clauses {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: rgba(31, 41, 55, 0.5);
+    border-radius: 10px;
+    margin-bottom: 50px;
+}
+
+.clause {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.clause:last-child {
+    border-bottom: none;
+}
+
+.clause h3 {
+    color: var(--rose);
+    margin-bottom: 10px;
+}
+
+.signature-section {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    margin: 50px 0;
+}
+
+.signature-box {
+    width: 250px;
+    margin: 20px;
+}
+
+canvas {
+    border: 1px dashed var(--soft-purple);
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.05);
+    width: 100%;
+    height: 150px;
+}
+
+.btn {
+    padding: 12px 24px;
+    background: linear-gradient(to right, var(--rose), #d946ef);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    margin: 10px 5px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(244, 63, 94, 0.4);
+}
+
+.btn-secondary {
+    background: linear-gradient(to right, #4b5563, #1f2937);
+}
+
+.btn-secondary:hover {
+    box-shadow: 0 5px 15px rgba(75, 85, 99, 0.4);
+}
+
+.confirmation-message {
+    text-align: center;
+    margin: 40px 0;
+    font-size: 1.2rem;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.video-container {
+    max-width: 800px;
+    margin: 0 auto;
+    display: none;
+}
+
+.video-container.show {
+    display: block;
+    animation: fadeIn 1s ease;
+}
+
+.survey-message {
+    text-align: center;
+    color: var(--rose);
+    font-size: 1.2rem;
+    margin-top: 20px;
+}

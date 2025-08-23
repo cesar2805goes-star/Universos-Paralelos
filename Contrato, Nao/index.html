@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universos Paralelos</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<body>
+    <div id="stars-container"></div>
+
+    <div id="portada" class="portada">
+        <h1>Universos Paralelos</h1>
+        <button id="continuar" class="btn">Contunuar</button>
+    </div>
+
+
+    <div class="container">
+        <section id="survey">
+            <h1>Cesar & Naomi's Love Quiz</h1>
+            <div class="survey-form">
+                <div class="question">
+                    <h3>1. ¿Qué fue lo primero que te atrajo de tu pareja?</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q1" value="smile">
+                            Sus habilidades de seduccion
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="personality">
+                            Su personalidad (supuestamente coqueta)
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="eyes">
+                            Sus ojos cautivadores
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="laughter">
+                            Su risa contagiosa
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="dick">
+                            Su gran Pitote
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="personality2">
+                            Su forma de ser contigo
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h3>2. ¿Cuál es su recuerdo compartido favorito?</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q2" value="first-date">
+                            La primera ves que cogimos 😜🥵
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="travel">
+                            Noche de Karaoke
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="challenge">
+                            Un telefono accidentado
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="everyday">
+                            Cuando nos volvimos novios 💕
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h3>3. ¿Qué es lo que más te gusta de nuestra relación?</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q3" value="trust">
+                            La profunda confianza que compartimos
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="communication">
+                            Nuestra comunicación abierta
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="growth">
+                            Cómo crecemos juntos
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="love">
+                            El amor incondicional
+                        </label>
+                    </div>
+                </div>
+
+                <button class="btn" onclick="submitSurvey()">Enviar Respuestas</button>
+            </div>
+            <div id="survey-message" class="survey-message"></div>
+        </section>
+
+        <section id="album" style="display: none;">
+            <h2>Our Love Story in Pictures</h2>
+            <div class="photo-album">
+                <!-- Placeholder for collage of photos -->
+                <img src="imagenes/1.jpg" alt="Collage of photos" class="collage">
+                <img src="imagenes/1Miradas.gif" alt="Collage of photos" class="collage">
+                <img src="imagenes/2.jpg" alt="Collage of photos" class="collage">
+                <img src="imagenes/2Nosotros1.gif" alt="Collage of photos" class="collage">
+                <img src="imagenes/18.jpg" alt="Collage of photos" class="collage">
+                <img src="imagenes/3.jpg" alt="Collage of photos" class="collage">
+                <img src="imagenes/19Nosotros.gif" alt="Collage of photos" class="collage">
+                <img src="imagenes/4TelefonoAccidentado.jpg" alt="Collage of photos" class="collage">
+                <img src="imagenes/5.jpg" alt="Collage of photos" class="collage">
+                <img src="imagenes/5Nosotros2.gif" alt="Collage of photos" class="collage">
+                <img src="imagenes/6.jpg" alt="Collage of photos" class="collage">
+                <img src="imagenes/7.jpg" alt="Collage of photos" class="collage">
+                <img src="imagenes/8.jpg" alt="Collage of photos" class="collage">
+                <img src="imagenes/8masaje.gif" alt="Collage of photos" class="collage">
+                <img src="imagenes/9.jpg" alt="Collage of photos" class="collage">
+                <img src="imagenes/10.jpg" alt="Collage of photos" class="collage">
+                <img src="imagenes/10Nosotros.gif" alt="Collage of photos" class="collage">
+                <img src="imagenes/11.jpg" alt="Collage of photos" class="collage">
+                <img src="imagenes/12.jpg" alt="Collage of photos" class="collage">
+                <img src="imagenes/12Nosotros.gif" alt="Collage of photos" class="collage">
+                <img src="imagenes/13.jpg" alt="Collage of photos" class="collage">
+                <img src="imagenes/14.jpg" alt="Collage of photos" class="collage">
+                <img src="imagenes/14Nosotros.gif" alt="Collage of photos" class="collage">
+                <img src="imagenes/15.jpg" alt="Collage of photos" class="collage">
+                <img src="imagenes/16.jpg" alt="Collage of photos" class="collage">
+                <img src="imagenes/16Nosotros.gif" alt="Collage of photos" class="collage">
+                <img src="imagenes/17.jpg" alt="Collage of photos" class="collage">
+                <img src="imagenes/19.jpg" alt="Collage of photos" class="collage">
+
+
+            </div>
+        </section>
+
+        <section id="contract" style="display: none;">
+            <h2>Eternal Love Contract</h2>
+
+            <div class="love-declaration" id="love-declaration">
+                <p> En medio de un abismo infestado de melancolía, un pequeño ser, marginado a la oscuridad, imaginaba
+                    un mundo resplandeciente, un solo pensamiento un simple sueño, fue aquello que en medio del desierto
+                    surgía acompañado de un profundo silencio, en una noche sollozante con una roca como testigo,
+                    abogaba un líder en medio de un consejo, declarado culpable y castigado a muerte, aquel pequeño ser
+                    viajaba inducido por un terrible miedo. De pronto como una brisa agradable un susurro llenaba el
+                    cuerpo de aquel ser, convencido de una muerte certera, aceptando la derrota de aquella guerra,
+                    agachaba la cabeza. El ser inaudible de aquel susurro veía a lo lejos, intercediendo en los cielos,
+                    más como un destello, aquel hombre regresaba a un recuerdo, a su hogar, los sueños querido lector es
+                    el lugar en donde solía estar, hoy amada mía puedo despertar, por qué el sueño de estar contigo es
+                    todo el universo en donde deseo habitar</p>
+                <p> He dicho quizá muchas veces que la palabras escritas son mi mejor fortaleza de una u otra manera,
+                    mas sin embargo de todos los poemas, de todos los libros, en todos los idiomas, con todas las
+                    palabras
+                    posibles en toda una infinidad, aún si poseyera todo ello, no sería capaz de poder mostrar o de
+                    alguna otra manera poder expresar todo lo que siento por ti, eres tú el primer pensamiento de este
+                    pequeño escritor, en cada mañana de conmoción, en cada instante de inspiración, en cada minuto del
+                    día, en cada respirar. “Querido lector”, es la manera en como me dirijo en cada uno de mis poemas,
+                    “creador de mundos”, el acrónimo que me he inventado, pues en cada uno de esos escritos intento
+                    crear portales que me permitan encontrar un lugar en el cual pueda permanecer, hoy no necesito crear
+                    aquellos mundos, no necesito tener que viajar a una galaxia desconocida, no tengo que imaginarme mil
+                    historias, mil aventuras, pues todo lo que necesito está el día de hoy frente a mí, Tú eres mi
+                    mundo, tú eres mi galaxia, tú eres mi universo, tú eres con quien quiero crear millones de
+                    historias, decenas de millones de recuerdos, billones de aventuras, tú eres el lugar donde sé que
+                    pertenezco. </p>
+                <p>En el primer instante que te vi, jamás imaginé ni siquiera hablarte, en el primer momento que te
+                    escuché hablar, no creía siquiera en mi existencia, eres todo lo que algún día imaginé! Eres todo lo
+                    que a diario quiero tener, quiero verte, quiero abrazarte, quiero tenerte, deseo acompañarte, deseo
+                    estar junto a ti.</p>
+                <p>Hoy cumplimos un primer mes juntos, un primer mes en el que deseaba estar contigo, un primer mes en
+                    donde confirmo en cada día aún más que te quiero, sé que quizá no soy el novio perfecto, que cometo
+                    errores, pero ten la certeza y la seguridad de que es contigo con quien deseo estar, me preguntabas
+                    y me decías “no le digas a tu siguiente novia sobre mi”, amor, no deseo estar con alguien que no
+                    seas tú.</p>
+                <p></p>
+                <p>El presente contrato tiene la finalidad de unir a dos personas (no en sagrado matrimonio), uniendo
+                    más que sus cuerpos o lo que comparten, unir sus vidas, sus mentes, sus corazones, el aceptar las
+                    clausulas que se definen posteriormente determina no solamente un compromiso, si no un sentir de
+                    apacibilidad, de confianza, de amor eterno. Si las partículas de sus cuerpos alguna vez estuvieron
+                    en contacto, dichas partículas permanecerán eternamente unidas </p>
+
+
+            </div>
+
+            <div class="contract-clauses">
+                <div class="clause">
+                    <h3>Artículo I: Amor incondicional</h3>
+                    <p>César y Naomi prometen amarse incondicionalmente, sin reservas ni excepciones, a lo largo de
+                        todas las estaciones de la vida.</p>
+                </div>
+
+                <div class="clause">
+                    <h3>Artículo II: Apoyo sin fin</h3>
+                    <p>Nos comprometemos a buscar siempre la manera de permenecer juntos a lo largo del tiempo.</p>
+                </div>
+
+                <div class="clause">
+                    <h3>Artículo III: Crecimiento compartido</h3>
+                    <p>Juntos nos comprometemos a crecer mutuamente, inspirándonos unos a otros para convertirnos en la
+                        mejor versión de nosotros mismos mientras mantenemos nuestros corazones unidos.</p>
+                </div>
+
+                <div class="clause">
+                    <h3>Artículo IV: Devoción eterna</h3>
+                    <p>A partir de este momento, juramos querernos con la misma intensidad que la primera chispa que nos
+                        unió.</p>
+                </div>
+
+                <div class="clause">
+                    <h3>Artículo V: Romance</h3>
+                    <p>Desde hoy y siempre buscaremos ser parte del otro, enamorandonos cada dia, cada dia más.</p>
+                </div>
+
+                <div class="clause">
+                    <h3>Artículo VI: Vida intima</h3>
+                    <p>Nos comprometemos a ser el amante sexual del otro, buscando sasfacer siempre los deseos sexuales de mi pareja.</p>
+                </div>
+            </div>
+
+            <div class="signature-section">
+                <div class="signature-box">
+                    <h3>Firma de César</h3>
+                    <canvas id="cesar-signature"></canvas>
+                    <button class="btn-secondary" onclick="clearSignature('cesar-signature')">Clear</button>
+                </div>
+
+                <div class="signature-box">
+                    <h3>Firma de Naomi</h3>
+                    <canvas id="naomi-signature"></canvas>
+                    <button class="btn-secondary" onclick="clearSignature('naomi-signature')">Clear</button>
+                </div>
+            </div>
+
+            <div class="confirmation-message" id="confirmation">
+                <p>Te amo! 💕</p>
+            </div>
+
+            <div class="video-container" id="video-container">
+                <video width="100%" controls>
+                    <source src="imagenes/VID-20250701-WA0033.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+
+            <div class="actions">
+                <button class="btn" onclick="confirmContract()">Confirmar nuestro amor</button>
+                <button class="btn btn-secondary" onclick="downloadContract()">Descargar el contrato (PDF)</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
